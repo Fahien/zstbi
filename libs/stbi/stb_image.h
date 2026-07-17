@@ -3970,6 +3970,15 @@ static stbi_uc *load_jpeg_image(stbi__jpeg *z, int *out_x, int *out_y, int *comp
                      out[2] = stbi__blinn_8x8(255 - out[2], m);
                      out += n;
                   }
+               } else if (z->app14_color_transform < 0 && !z->jfif) {
+                  for (i=0; i < z->s->img_x; ++i) {
+                     // Raw planes
+                     out[0] = coutput[0][i];
+                     out[1] = coutput[1][i];
+                     out[2] = coutput[2][i];
+                     out[3] = coutput[3][i];
+                     out += n;
+                  }
                } else { // YCbCr + alpha?  Ignore the fourth channel for now
                   z->YCbCr_to_RGB_kernel(out, y, coutput[1], coutput[2], z->s->img_x, n);
                }
